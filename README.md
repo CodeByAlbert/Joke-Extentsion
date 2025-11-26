@@ -40,3 +40,7 @@ The extension references icon files (`icon16.png`, `icon48.png`, `icon128.png`) 
 - `content.js` - Injects the blocked overlay
 - `blocked-overlay.css` - Styling for the blocked page
 
+## Privacy Policy
+
+Blocked Page Joke does not collect, store, or transmit any personal data or browsing data. All processing happens locally in your browser and is limited to visually overlaying a fake blocked-page screen on the sites you visit when the extension is enabled. No information is sent to any external servers.
+
