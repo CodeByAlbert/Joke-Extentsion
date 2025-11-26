@@ -1,0 +1,620 @@
+/* Base overlay styles */
+#blocked-page-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  overflow: auto;
+}
+
+#blocked-loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  #blocked-page-overlay {
+    background-color: #202124;
+  }
+  #blocked-loading-overlay {
+    background-color: #202124;
+  }
+}
+
+/* Loading animation */
+.loading-container {
+  text-align: center;
+}
+
+.loading-spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #1a73e8;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .loading-spinner {
+    border-color: #3c4043;
+    border-top-color: #8ab4f8;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  color: #5f6368;
+  font-size: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .loading-text {
+    color: #9aa0a6;
+  }
+}
+
+/* Standard theme */
+.blocked-container {
+  text-align: center;
+  max-width: 600px;
+  padding: 20px;
+  margin: auto;
+}
+
+.blocked-icon {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.blocked-icon svg {
+  width: 72px;
+  height: 72px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .blocked-icon svg path {
+    fill: #9aa0a6;
+  }
+}
+
+.blocked-title {
+  font-size: 28px;
+  font-weight: 400;
+  color: #202124;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.blocked-message {
+  font-size: 14px;
+  color: #5f6368;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+#blocked-url {
+  word-break: break-all;
+  color: #1a73e8;
+}
+
+@media (prefers-color-scheme: dark) {
+  .blocked-title {
+    color: #e8eaed;
+  }
+  
+  .blocked-message {
+    color: #9aa0a6;
+  }
+  
+  #blocked-url {
+    color: #8ab4f8;
+  }
+}
+
+.blocked-details {
+  text-align: left;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #e8eaed;
+}
+
+.blocked-code {
+  font-size: 12px;
+  color: #5f6368;
+  font-family: 'Courier New', monospace;
+  margin-bottom: 20px;
+  padding: 8px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+}
+
+.blocked-suggestions {
+  font-size: 13px;
+  color: #5f6368;
+}
+
+@media (prefers-color-scheme: dark) {
+  .blocked-details {
+    border-top: 1px solid #3c4043;
+  }
+  
+  .blocked-code {
+    color: #9aa0a6;
+    background-color: #303134;
+  }
+  
+  .blocked-suggestions {
+    color: #9aa0a6;
+  }
+}
+
+.blocked-suggestions > div {
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.blocked-suggestions ul {
+  margin: 8px 0 0 0;
+  padding-left: 20px;
+}
+
+.blocked-suggestions li {
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+/* Virus warning theme */
+.theme-virus {
+  background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+  color: #ffffff;
+}
+
+.theme-virus .blocked-container {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  color: #202124;
+}
+
+.virus-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+}
+
+.virus-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #cc0000;
+  margin-bottom: 15px;
+}
+
+.virus-message {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.virus-details {
+  text-align: left;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 2px solid #ff4444;
+}
+
+.virus-code {
+  font-size: 14px;
+  color: #cc0000;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: #ffe6e6;
+  border-left: 4px solid #cc0000;
+  border-radius: 4px;
+}
+
+.virus-warning {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: #fff3cd;
+  border-left: 4px solid #ffc107;
+  border-radius: 4px;
+}
+
+.virus-suggestions {
+  font-size: 13px;
+  color: #333;
+}
+
+.virus-suggestions > div {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #cc0000;
+}
+
+.virus-suggestions ul {
+  margin: 8px 0 0 0;
+  padding-left: 20px;
+}
+
+.virus-suggestions li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+/* Parental control theme */
+.theme-parental {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.theme-parental .blocked-container {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.parental-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+}
+
+.parental-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #764ba2;
+  margin-bottom: 15px;
+}
+
+.parental-message {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.parental-details {
+  text-align: left;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 2px solid #764ba2;
+}
+
+.parental-code {
+  font-size: 12px;
+  color: #764ba2;
+  font-family: 'Courier New', monospace;
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: #f3f0ff;
+  border-left: 4px solid #764ba2;
+  border-radius: 4px;
+}
+
+.parental-reason {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.parental-suggestions {
+  font-size: 13px;
+  color: #333;
+}
+
+.parental-suggestions > div {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #764ba2;
+}
+
+.parental-suggestions ul {
+  margin: 8px 0 0 0;
+  padding-left: 20px;
+}
+
+.parental-suggestions li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+/* Government block theme */
+.theme-government {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.theme-government .blocked-container {
+  background-color: rgba(255, 255, 255, 0.98);
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  border: 2px solid #d32f2f;
+}
+
+.government-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+}
+
+.government-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #d32f2f;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.government-message {
+  font-size: 16px;
+  color: #1a1a1a;
+  margin-bottom: 20px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.government-details {
+  text-align: left;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 2px solid #d32f2f;
+}
+
+.government-code {
+  font-size: 12px;
+  color: #1a1a1a;
+  font-family: 'Courier New', monospace;
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: #f5f5f5;
+  border-left: 4px solid #d32f2f;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.government-reason {
+  font-size: 14px;
+  color: #1a1a1a;
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: #fff3cd;
+  border-left: 4px solid #f39c12;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.government-suggestions {
+  font-size: 13px;
+  color: #1a1a1a;
+}
+
+.government-suggestions > div {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #d32f2f;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.government-suggestions ul {
+  margin: 8px 0 0 0;
+  padding-left: 20px;
+}
+
+.government-suggestions li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme-government {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+  }
+  
+  .theme-government .blocked-container {
+    background-color: rgba(20, 20, 20, 0.98);
+    border-color: #d32f2f;
+  }
+  
+  .government-title {
+    color: #ff5252;
+  }
+  
+  .government-message {
+    color: #e0e0e0;
+  }
+  
+  .government-code {
+    color: #e0e0e0;
+    background-color: #2a2a2a;
+    border-left-color: #ff5252;
+  }
+  
+  .government-reason {
+    color: #e0e0e0;
+    background-color: #3a2a1a;
+    border-left-color: #ffa726;
+  }
+  
+  .government-suggestions {
+    color: #e0e0e0;
+  }
+  
+  .government-suggestions > div {
+    color: #ff5252;
+  }
+  
+  .government-details {
+    border-top-color: #ff5252;
+  }
+}
+
+/* BSOD theme - Always blue, regardless of dark mode */
+.theme-bsod {
+  background-color: #0078d4 !important;
+  color: #ffffff !important;
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  .theme-bsod {
+    background-color: #0078d4 !important;
+    color: #ffffff !important;
+  }
+}
+
+.bsod-container {
+  max-width: 800px;
+  padding: 40px;
+  margin: auto;
+  text-align: left;
+}
+
+.bsod-face {
+  font-size: 120px;
+  font-weight: 300;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.bsod-title {
+  font-size: 24px;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.bsod-percent {
+  font-size: 18px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.bsod-details {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 40px;
+}
+
+.bsod-code {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 20px 0;
+}
+
+.bsod-stopcode {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 20px;
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+
+/* Fake diagnostics */
+.diagnostics-container {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  text-align: left;
+}
+
+@media (prefers-color-scheme: dark) {
+  .diagnostics-container {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+}
+
+.diagnostics-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #202124;
+  margin-bottom: 15px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .diagnostics-title {
+    color: #e8eaed;
+  }
+}
+
+.diagnostics-step {
+  font-size: 14px;
+  color: #5f6368;
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+@media (prefers-color-scheme: dark) {
+  .diagnostics-step {
+    color: #9aa0a6;
+  }
+}
+
+.diagnostics-progress {
+  width: 100%;
+  height: 24px;
+  background-color: #e8eaed;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .diagnostics-progress {
+    background-color: #3c4043;
+  }
+}
+
+.diagnostics-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #1a73e8, #4285f4);
+  border-radius: 12px;
+  transition: width 0.5s ease;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.diagnostics-percent {
+  font-size: 14px;
+  color: #5f6368;
+  text-align: right;
+  font-weight: 500;
+}
+
+@media (prefers-color-scheme: dark) {
+  .diagnostics-percent {
+    color: #9aa0a6;
+  }
+}

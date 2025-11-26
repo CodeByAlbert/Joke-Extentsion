@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Chrome Extension Icon Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+        canvas {
+            border: 1px solid #ccc;
+            margin: 10px;
+            display: block;
+            margin: 10px auto;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 10px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .icon-preview {
+            display: inline-block;
+            margin: 20px;
+        }
+        h2 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Chrome Extension Icon Generator</h1>
+    <p>Click the buttons below to download each icon size. The icons feature a blocked/warning symbol.</p>
+    
+    <div id="previews"></div>
+    
+    <div style="margin-top: 30px;">
+        <button onclick="downloadAll()">Download All Icons</button>
+    </div>
+
+    <script>
+        function drawIcon(canvas, size) {
+            const ctx = canvas.getContext('2d');
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, size, size);
+            
+            // Draw background circle (red/orange for warning/blocked theme)
+            const centerX = size / 2;
+            const centerY = size / 2;
+            const radius = size * 0.4;
+            
+            // Background circle
+            ctx.fillStyle = '#ea4335'; // Google red
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // White border
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = size * 0.05;
+            ctx.stroke();
+            
+            // Draw X or exclamation mark
+            ctx.strokeStyle = '#ffffff';
+            ctx.fillStyle = '#ffffff';
+            ctx.lineWidth = size * 0.08;
+            ctx.lineCap = 'round';
+            
+            if (size >= 48) {
+                // Draw X for larger icons
+                const xSize = size * 0.25;
+                ctx.beginPath();
+                ctx.moveTo(centerX - xSize, centerY - xSize);
+                ctx.lineTo(centerX + xSize, centerY + xSize);
+                ctx.moveTo(centerX + xSize, centerY - xSize);
+                ctx.lineTo(centerX - xSize, centerY + xSize);
+                ctx.stroke();
+            } else {
+                // Draw simple X for small icons
+                const xSize = size * 0.2;
+                ctx.beginPath();
+                ctx.moveTo(centerX - xSize, centerY - xSize);
+                ctx.lineTo(centerX + xSize, centerY + xSize);
+                ctx.moveTo(centerX + xSize, centerY - xSize);
+                ctx.lineTo(centerX - xSize, centerY + xSize);
+                ctx.stroke();
+            }
+        }
+        
+        function createCanvas(size) {
+            const canvas = document.createElement('canvas');
+            drawIcon(canvas, size);
+            return canvas;
+        }
+        
+        function downloadIcon(size, filename) {
+            const canvas = createCanvas(size);
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 'image/png');
+        }
+        
+        function downloadAll() {
+            downloadIcon(16, 'icon16.png');
+            setTimeout(() => downloadIcon(48, 'icon48.png'), 200);
+            setTimeout(() => downloadIcon(128, 'icon128.png'), 400);
+        }
+        
+        // Create previews
+        window.onload = function() {
+            const sizes = [16, 48, 128];
+            const container = document.getElementById('previews');
+            
+            sizes.forEach(size => {
+                const div = document.createElement('div');
+                div.className = 'icon-preview';
+                const canvas = createCanvas(size);
+                div.appendChild(canvas);
+                const label = document.createElement('p');
+                label.textContent = `${size}x${size}`;
+                div.appendChild(label);
+                const btn = document.createElement('button');
+                btn.textContent = `Download ${size}x${size}`;
+                btn.onclick = () => downloadIcon(size, `icon${size}.png`);
+                div.appendChild(btn);
+                container.appendChild(div);
+            });
+        };
+    </script>
+</body>
+</html>
+

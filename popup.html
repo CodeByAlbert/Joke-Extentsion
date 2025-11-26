@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      margin: 0;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+    h1 {
+      font-size: 18px;
+      margin: 0 0 20px 0;
+      color: #333;
+    }
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .toggle-label {
+      font-size: 13px;
+      color: #666;
+      flex: 1;
+    }
+    .toggle-switch {
+      position: relative;
+      width: 50px;
+      height: 26px;
+      background-color: #ccc;
+      border-radius: 13px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      flex-shrink: 0;
+    }
+    .toggle-switch.active {
+      background-color: #4CAF50;
+    }
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: white;
+      top: 2px;
+      left: 2px;
+      transition: left 0.3s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .toggle-switch.active::after {
+      left: 26px;
+    }
+    .status {
+      font-size: 12px;
+      color: #999;
+      text-align: center;
+      margin-top: 10px;
+      margin-bottom: 20px;
+    }
+    .divider {
+      height: 1px;
+      background-color: #e0e0e0;
+      margin: 15px 0;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #666;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .style-group {
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Blocked Page Joke</h1>
+  <div class="toggle-container">
+    <span class="toggle-label">Enable Blocked Overlay</span>
+    <div class="toggle-switch" id="toggle"></div>
+  </div>
+  <div class="status" id="status">Checking status...</div>
+  
+  <div class="divider"></div>
+  
+  <div class="section-title">Style Themes</div>
+  
+  <div class="toggle-container style-group">
+    <span class="toggle-label">Standard</span>
+    <div class="toggle-switch" id="styleStandard"></div>
+  </div>
+  
+  <div class="toggle-container style-group">
+    <span class="toggle-label">Virus Warning</span>
+    <div class="toggle-switch" id="styleVirus"></div>
+  </div>
+  
+  <div class="toggle-container style-group">
+    <span class="toggle-label">Parental Control</span>
+    <div class="toggle-switch" id="styleParental"></div>
+  </div>
+  
+  <div class="toggle-container style-group">
+    <span class="toggle-label">Government Block</span>
+    <div class="toggle-switch" id="styleGovernment"></div>
+  </div>
+  
+  <div class="toggle-container style-group">
+    <span class="toggle-label">Windows BSOD</span>
+    <div class="toggle-switch" id="styleBsod"></div>
+  </div>
+  
+  <div class="divider"></div>
+  
+  <div class="section-title">Options</div>
+  
+  <div class="toggle-container">
+    <span class="toggle-label">Randomize Styles</span>
+    <div class="toggle-switch" id="randomizeToggle"></div>
+  </div>
+  
+  <div class="toggle-container">
+    <span class="toggle-label">Fake Diagnostics</span>
+    <div class="toggle-switch" id="diagnosticsToggle"></div>
+  </div>
+  
+  <div class="toggle-container">
+    <span class="toggle-label">Sound Effects</span>
+    <div class="toggle-switch" id="soundToggle"></div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
